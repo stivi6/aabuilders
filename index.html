@@ -1,0 +1,3350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A&A Builders — Precision architectural engineering, bespoke structural design integration, and technical remedial stabilisation. Based in the United Kingdom.">
+  <title>A&A Builders — Architectural Engineering & Structural Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Public+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       RESET & ROOT TOKENS
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blueprint-blue:  #0A2342;
+      --chalk-white:     #FFFDF9;
+      --graphite:        #2D3142;
+      --laser-cyan:      #00E5FF;
+      --border-mute:     rgba(0, 229, 255, 0.15);
+
+      --fs-hero:    clamp(2.5rem, 5.5vw + 1rem, 5rem);
+      --fs-section: clamp(1.8rem, 3.5vw + 1rem, 2.8rem);
+      --fs-body:    clamp(0.95rem, 0.8vw + 0.4rem, 1.1rem);
+
+      --font-display: 'Space Grotesk', 'Archivo', sans-serif;
+      --font-body:    'Public Sans', 'Inter', sans-serif;
+
+      --pad-x:     clamp(1.25rem, 4vw, 4rem);
+      --pad-y:     clamp(4rem, 8vw, 8rem);
+      --max-w:     1440px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--blueprint-blue);
+      color: var(--chalk-white);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--blueprint-blue); }
+    ::-webkit-scrollbar-thumb { background: var(--laser-cyan); }
+
+    /* ============================================================
+       SHARED UTILITIES
+    ============================================================ */
+    .wrap {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.65rem, 0.8vw + 0.2rem, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: clamp(1.5rem, 3vw, 2.5rem);
+      height: 1px;
+      background: var(--laser-cyan);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--fs-section);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--chalk-white);
+      overflow-wrap: break-word;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.12s; }
+    .reveal.d2 { transition-delay: 0.24s; }
+    .reveal.d3 { transition-delay: 0.36s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 900;
+      background: rgba(10, 35, 66, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-mute);
+    }
+
+    .nav__inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: clamp(0.875rem, 1.5vw, 1.1rem) var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.2vw + 0.3rem, 1.15rem);
+      letter-spacing: 0.14em;
+      color: var(--chalk-white);
+      white-space: nowrap;
+    }
+    .nav__logo em { color: var(--laser-cyan); font-style: normal; }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.35rem;
+      border: 1.5px solid var(--laser-cyan);
+      color: var(--laser-cyan);
+      font-family: var(--font-display);
+      font-size: clamp(0.7rem, 0.9vw + 0.2rem, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.22s ease;
+    }
+    .nav__cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--laser-cyan);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.22s ease;
+      z-index: -1;
+    }
+    .nav__cta:hover { color: var(--blueprint-blue); }
+    .nav__cta:hover::before { transform: scaleX(1); }
+
+    .nav__cta svg { flex-shrink: 0; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-block: clamp(5.5rem, 10vw, 9rem) var(--pad-y);
+      padding-inline: var(--pad-x);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative grid overlay */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-mute) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-mute) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom right, transparent 35%, rgba(0,0,0,0.6) 100%);
+      -webkit-mask-image: linear-gradient(to bottom right, transparent 35%, rgba(0,0,0,0.6) 100%);
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      flex-wrap: wrap;
+    }
+
+    /* ---- text column ---- */
+    .hero__text { flex: 1 1 min(480px, 100%); min-width: 0; }
+
+    .hero__headline {
+      font-family: var(--font-display);
+      font-size: var(--fs-hero);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--chalk-white);
+      margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+      overflow-wrap: break-word;
+    }
+    .hero__headline .line-accent {
+      display: block;
+      color: var(--laser-cyan);
+    }
+
+    .hero__body {
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.68);
+      line-height: 1.82;
+      max-width: 58ch;
+      margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+      overflow-wrap: break-word;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: clamp(0.75rem, 2vw, 1.1rem);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ---- CTA buttons ---- */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--laser-cyan);
+      color: var(--blueprint-blue);
+      font-family: var(--font-display);
+      font-size: clamp(0.78rem, 0.9vw + 0.3rem, 0.9rem);
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.95rem clamp(1.25rem, 3vw, 2rem);
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { opacity: 0.86; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1.5px solid var(--border-mute);
+      color: var(--chalk-white);
+      font-family: var(--font-display);
+      font-size: clamp(0.78rem, 0.9vw + 0.3rem, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.95rem clamp(1.25rem, 3vw, 2rem);
+      white-space: nowrap;
+      transition: border-color 0.22s ease, color 0.22s ease;
+      flex-shrink: 0;
+    }
+    .btn-ghost:hover { border-color: var(--laser-cyan); color: var(--laser-cyan); }
+
+    /* ---- visual column ---- */
+    .hero__visual {
+      flex: 1 1 min(420px, 100%);
+      min-width: 0;
+    }
+
+    .hero__frame {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .hero__bracket {
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--laser-cyan);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero__bracket--tl { top: -0.6rem; left: -0.85rem; }
+    .hero__bracket--br { bottom: -0.6rem; right: -0.85rem; }
+
+    .hero__img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero__img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(10,35,66,0.38) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .hero__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero__coords {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--laser-cyan);
+      opacity: 0.82;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 2rem);
+    }
+
+    /* ============================================================
+       PILLARS SECTION
+    ============================================================ */
+    .pillars {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--graphite);
+    }
+
+    .pillars__header {
+      margin-bottom: clamp(2.5rem, 4vw, 4.5rem);
+    }
+
+    .pillars__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 1px;
+      background: var(--border-mute);
+      border: 1px solid var(--border-mute);
+    }
+
+    .pillar-card {
+      background: var(--blueprint-blue);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .pillar-card:hover { transform: translateY(-5px); z-index: 1; }
+
+    .pillar-card__img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pillar-card__img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.42s ease;
+    }
+    .pillar-card:hover .pillar-card__img-wrap img { transform: scale(1.05); }
+
+    .pillar-card__body {
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .pillar-card__index {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+    }
+
+    .pillar-card__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.4vw + 0.4rem, 1.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--chalk-white);
+      overflow-wrap: break-word;
+    }
+
+    .pillar-card__desc {
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.62);
+      line-height: 1.78;
+      overflow-wrap: break-word;
+      flex: 1;
+    }
+
+    .pillar-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      border: 1px solid var(--border-mute);
+      color: rgba(0, 229, 255, 0.65);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       BLUEPRINT SLIDER SECTION
+    ============================================================ */
+    .blueprint-section {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--blueprint-blue);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blueprint-section__header {
+      margin-bottom: clamp(2rem, 3.5vw, 3.5rem);
+      max-width: 60ch;
+    }
+
+    .blueprint-section__sub {
+      margin-top: 0.8rem;
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.58);
+      line-height: 1.75;
+      overflow-wrap: break-word;
+    }
+
+    .slider-wrap {
+      max-width: min(940px, 100%);
+      margin-inline: auto;
+      position: relative;
+      border: 1px solid var(--border-mute);
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .slider-wrap__aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Blueprint (left layer — always visible) */
+    .sl-blueprint {
+      position: absolute;
+      inset: 0;
+      background: #040E1C;
+      overflow: hidden;
+    }
+
+    .sl-blueprint svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Finished (right layer — clipped) */
+    .sl-finished {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .sl-finished img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Divider handle */
+    .sl-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      background: var(--laser-cyan);
+      z-index: 10;
+      cursor: ew-resize;
+    }
+
+    .sl-handle__knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      background: var(--blueprint-blue);
+      border: 2px solid var(--laser-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sl-handle__knob svg { flex-shrink: 0; }
+
+    .sl-label {
+      position: absolute;
+      bottom: clamp(0.6rem, 1.5vw, 1rem);
+      font-family: var(--font-display);
+      font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 5;
+      pointer-events: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 42%;
+    }
+    .sl-label--l { left: clamp(0.6rem, 1.5vw, 1rem); color: var(--laser-cyan); }
+    .sl-label--r { right: clamp(0.6rem, 1.5vw, 1rem); color: var(--chalk-white); text-align: right; }
+
+    /* ============================================================
+       SOCIAL PROOF STRIP
+    ============================================================ */
+    .social {
+      padding-block: clamp(3.5rem, 6vw, 6rem);
+      padding-inline: var(--pad-x);
+      background: var(--graphite);
+      border-top: 1px solid var(--border-mute);
+      border-bottom: 1px solid var(--border-mute);
+    }
+
+    .social__head {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .social__head .eyebrow { justify-content: center; }
+
+    .tiktok-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      border: 1px solid var(--border-mute);
+      padding: 0.5rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      background: var(--border-mute);
+      border: 1px solid var(--border-mute);
+    }
+
+    .metric {
+      flex: 1 1 min(240px, 100%);
+      background: var(--graphite);
+      padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--laser-cyan), transparent);
+    }
+
+    .metric__num {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw + 0.5rem, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--chalk-white);
+      margin-bottom: 0.7rem;
+    }
+    .metric__num em { color: var(--laser-cyan); font-style: normal; }
+
+    .metric__label {
+      font-family: var(--font-display);
+      font-size: clamp(0.58rem, 0.75vw + 0.15rem, 0.72rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.5);
+      overflow-wrap: break-word;
+      line-height: 1.55;
+    }
+
+    .social__footnote {
+      margin-top: clamp(1.25rem, 2.5vw, 2rem);
+      text-align: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.32);
+    }
+
+    /* ============================================================
+       CONVERSION / CONTACT
+    ============================================================ */
+    .conversion {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--blueprint-blue);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conversion::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-mute) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-mute) 1px, transparent 1px);
+      background-size: 88px 88px;
+      pointer-events: none;
+    }
+
+    .conversion__inner {
+      position: relative;
+      z-index: 1;
+      max-width: min(800px, 100%);
+      margin-inline: auto;
+    }
+
+    .conversion__head {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .conversion__head .eyebrow { justify-content: center; }
+
+    .conversion__sub {
+      margin-top: 0.9rem;
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.58);
+      max-width: 52ch;
+      margin-inline: auto;
+      overflow-wrap: break-word;
+    }
+
+    /* form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1 1 min(240px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .form-group--full { flex: 1 1 100%; }
+
+    .form-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.48);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: rgba(255, 253, 249, 0.03);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      color: var(--chalk-white);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      padding: 0.875rem 1.2rem;
+      width: 100%;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: rgba(255, 253, 249, 0.22);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--laser-cyan);
+      background: rgba(0, 229, 255, 0.04);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+    }
+
+    .form-select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath fill='%2300E5FF' d='M5.5 7.5L.5 2.5h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      padding-right: 3rem;
+    }
+    .form-select option {
+      background: var(--graphite);
+      color: var(--chalk-white);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .form__privacy {
+      font-size: 0.72rem;
+      color: rgba(255, 253, 249, 0.32);
+      max-width: 38ch;
+      overflow-wrap: break-word;
+      line-height: 1.55;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--laser-cyan);
+      color: var(--blueprint-blue);
+      font-family: var(--font-display);
+      font-size: clamp(0.78rem, 0.9vw + 0.25rem, 0.88rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem clamp(1.5rem, 3vw, 2.25rem);
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-submit:hover { opacity: 0.86; transform: translateY(-2px); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: #050F1C;
+      border-top: 1px solid var(--border-mute);
+      padding-block: clamp(2.25rem, 4vw, 3.5rem);
+      padding-inline: var(--pad-x);
+    }
+
+    .footer__inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer__logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(0.88rem, 1vw + 0.3rem, 1.05rem);
+      letter-spacing: 0.14em;
+      color: var(--chalk-white);
+      white-space: nowrap;
+    }
+    .footer__logo em { color: var(--laser-cyan); font-style: normal; }
+
+    .footer__copy {
+      font-size: clamp(0.58rem, 0.7vw + 0.2rem, 0.68rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.32);
+      text-align: center;
+      flex: 1 1 auto;
+      overflow-wrap: break-word;
+      line-height: 1.65;
+    }
+
+    .footer__top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .footer__top:hover { opacity: 0.68; }
+
+    .footer__top-arrow {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       RESPONSIVE OVERRIDES
+    ============================================================ */
+    @media (max-width: 720px) {
+      .hero__grid { flex-direction: column; }
+      .hero__visual { order: -1; }
+      .form__foot { flex-direction: column; align-items: flex-start; }
+      .footer__inner { flex-direction: column; align-items: center; text-align: center; }
+      .footer__copy { order: 2; }
+    }
+
+    @media (min-width: 1600px) {
+      body { font-size: 1.1rem; }
+    }
+
+    /* ============================================================
+       EXPERIENCE LEDGER
+    ============================================================ */
+    .experience {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--blueprint-blue);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-mute) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-mute) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.5) 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.5) 0%, transparent 72%);
+    }
+
+    .experience__header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .experience__title-block { min-width: 0; flex: 1 1 auto; }
+
+    .experience__count {
+      font-family: var(--font-display);
+      font-size: clamp(0.62rem, 0.75vw + 0.2rem, 0.72rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.32);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ledger-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    /* Project Widget card */
+    .project-widget {
+      border: 1px solid var(--border-mute);
+      background: rgba(10, 35, 66, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .project-widget:hover {
+      background: var(--graphite);
+      border-color: var(--laser-cyan);
+      transform: translateY(-5px);
+    }
+
+    .project-widget:focus-visible {
+      outline: 2px solid var(--laser-cyan);
+      outline-offset: 3px;
+    }
+
+    .project-widget__thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .project-widget__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.42s ease;
+    }
+
+    .project-widget:hover .project-widget__thumb img { transform: scale(1.06); }
+
+    .project-widget__thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 48%, rgba(10,35,66,0.6) 100%);
+      pointer-events: none;
+    }
+
+    .project-widget__num {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--laser-cyan);
+      background: rgba(10, 35, 66, 0.85);
+      border: 1px solid var(--border-mute);
+      padding: 0.22rem 0.65rem;
+      z-index: 2;
+    }
+
+    .project-widget__body {
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .project-widget__type {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+      overflow-wrap: break-word;
+    }
+
+    .project-widget__name {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.3vw + 0.35rem, 1.28rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--chalk-white);
+      overflow-wrap: break-word;
+    }
+
+    .project-widget__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    .project-widget__meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      color: rgba(255, 253, 249, 0.42);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .project-widget__meta-item svg { flex-shrink: 0; }
+
+    .project-widget__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-mute);
+      transition: gap 0.22s ease;
+    }
+
+    .project-widget:hover .project-widget__cta { gap: 0.8rem; }
+
+    /* ============================================================
+       SPEC MODAL
+    ============================================================ */
+    .spec-modal {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      background: rgba(10, 35, 66, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      opacity: 0;
+      overflow-y: auto;
+      padding: var(--pad-x);
+      transition: opacity 0.3s ease;
+    }
+
+    .spec-modal.is-open    { display: block; }
+    .spec-modal.is-visible { opacity: 1; }
+
+    .spec-modal__inner {
+      max-width: min(1100px, 100%);
+      margin-inline: auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(2rem, 4vw, 4rem);
+    }
+
+    .spec-modal__close-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .spec-modal__close {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      border: 1px solid var(--border-mute);
+      padding: 0.55rem 1.15rem;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .spec-modal__close:hover {
+      background: var(--laser-cyan);
+      color: var(--blueprint-blue);
+      border-color: var(--laser-cyan);
+    }
+
+    .spec-modal__grid {
+      display: flex;
+      gap: clamp(2rem, 4vw, 4rem);
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    /* Info column */
+    .spec-modal__info {
+      flex: 1 1 min(320px, 100%);
+      min-width: 0;
+    }
+
+    .spec-modal__proj-num {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+      margin-bottom: 0.75rem;
+    }
+
+    .spec-modal__proj-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.15rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--chalk-white);
+      margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    .spec-modal__params {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-mute);
+      margin-bottom: 1.75rem;
+    }
+
+    .spec-param {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-mute);
+    }
+
+    .spec-param:last-child { border-bottom: none; }
+
+    .spec-param__key {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.38);
+      flex-shrink: 0;
+      width: min(8rem, 100%);
+    }
+
+    .spec-param__val {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--chalk-white);
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .spec-modal__desc-label {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      margin-bottom: 0.7rem;
+    }
+
+    .spec-modal__desc {
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.7);
+      line-height: 1.82;
+      overflow-wrap: break-word;
+    }
+
+    /* Gallery column */
+    .spec-modal__gallery {
+      flex: 1 1 min(340px, 100%);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .spec-modal__frame-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .spec-modal__frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--border-mute);
+      flex-shrink: 0;
+    }
+
+    .spec-modal__frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spec-modal__caption {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.28);
+    }
+
+    @media (max-width: 768px) {
+      .spec-modal__grid { flex-direction: column; }
+      .spec-param__key  { width: 100%; }
+    }
+
+    /* ============================================================
+       CSS TOKEN EXTENSION
+    ============================================================ */
+    :root {
+      --modal-overlay: rgba(10, 35, 66, 0.97);
+    }
+
+    /* ============================================================
+       SPEC MODAL OVERLAY (Services & New Portfolio Logs)
+    ============================================================ */
+    .spec-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      opacity: 0;
+      overflow-y: auto;
+      padding: var(--pad-x);
+      transition: opacity 0.3s ease;
+    }
+    .spec-modal-overlay.is-open    { display: block; }
+    .spec-modal-overlay.is-visible { opacity: 1; }
+
+    .smo__inner {
+      max-width: min(1120px, 100%);
+      margin-inline: auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(2rem, 5vw, 5rem);
+    }
+
+    .smo__close-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .smo__close {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      border: 1px solid var(--border-mute);
+      padding: 0.6rem 1.25rem;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .smo__close:hover {
+      background: var(--laser-cyan);
+      color: var(--blueprint-blue);
+      border-color: var(--laser-cyan);
+    }
+
+    .smo__grid {
+      display: flex;
+      gap: clamp(2rem, 4vw, 4rem);
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .smo__spec {
+      flex: 1 1 min(340px, 100%);
+      min-width: 0;
+    }
+
+    .smo__num {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+      margin-bottom: 0.75rem;
+    }
+
+    .smo__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw + 0.5rem, 2.15rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--chalk-white);
+      margin-bottom: 0.6rem;
+      overflow-wrap: break-word;
+    }
+
+    .smo__type {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(0, 229, 255, 0.6);
+      margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    .smo__params-block {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-mute);
+      margin-bottom: 1.75rem;
+    }
+
+    .smo__param {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-mute);
+    }
+    .smo__param:last-child { border-bottom: none; }
+
+    .smo__param-key {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.38);
+      flex-shrink: 0;
+      width: min(8rem, 100%);
+    }
+
+    .smo__param-val {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--chalk-white);
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .smo__desc-label {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      margin-bottom: 0.7rem;
+    }
+
+    .smo__desc {
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.72);
+      line-height: 1.82;
+      overflow-wrap: break-word;
+    }
+
+    .smo__media {
+      flex: 1 1 min(340px, 100%);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .smo__media--hidden { display: none; }
+
+    .smo__img-frame {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .smo__img-frame-inner {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--border-mute);
+    }
+
+    .smo__img-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .smo__img-label {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.28);
+    }
+
+    @media (max-width: 768px) {
+      .smo__grid        { flex-direction: column; }
+      .smo__param-key   { width: 100%; }
+    }
+
+    /* ============================================================
+       WORKS LEDGER (New Portfolio Grid)
+    ============================================================ */
+    .works-ledger {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--blueprint-blue);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .works-ledger::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-mute) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-mute) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.5) 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.5) 0%, transparent 70%);
+    }
+
+    .works-ledger__header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .works-ledger__sub {
+      margin-top: 0.8rem;
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.58);
+      line-height: 1.75;
+      max-width: 72ch;
+      overflow-wrap: break-word;
+    }
+
+    .works-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0;
+      border: 1px solid var(--border-mute);
+    }
+
+    .works-card {
+      border-right: 1px solid var(--border-mute);
+      background: rgba(10, 35, 66, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .works-card:last-child { border-right: none; }
+
+    .works-card:hover {
+      background: var(--graphite);
+      border-color: var(--laser-cyan);
+      transform: translateY(-4px);
+      z-index: 1;
+    }
+
+    .works-card:focus-visible {
+      outline: 2px solid var(--laser-cyan);
+      outline-offset: 3px;
+    }
+
+    .works-card__thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .works-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.42s ease;
+    }
+
+    .works-card:hover .works-card__thumb img { transform: scale(1.06); }
+
+    .works-card__thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 48%, rgba(10, 35, 66, 0.6) 100%);
+      pointer-events: none;
+    }
+
+    .works-card__log-num {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--laser-cyan);
+      background: rgba(10, 35, 66, 0.85);
+      border: 1px solid var(--border-mute);
+      padding: 0.22rem 0.65rem;
+      z-index: 2;
+    }
+
+    .works-card__body {
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .works-card__type {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+      overflow-wrap: break-word;
+    }
+
+    .works-card__name {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.3vw + 0.35rem, 1.28rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--chalk-white);
+      overflow-wrap: break-word;
+    }
+
+    .works-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-mute);
+      transition: gap 0.22s ease;
+    }
+
+    .works-card:hover .works-card__cta { gap: 0.8rem; }
+
+    /* ============================================================
+       WORKFLOW MATRIX (4-Phase)
+    ============================================================ */
+    .workflow-matrix {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--graphite);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .workflow-matrix__header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .workflow-phases {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 0;
+      border: 1px solid var(--border-mute);
+    }
+
+    .workflow-phase {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      border-right: 1px solid var(--border-mute);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .workflow-phase:last-child { border-right: none; }
+
+    .workflow-phase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--laser-cyan), transparent);
+    }
+
+    .workflow-phase__num {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--laser-cyan);
+      opacity: 0.72;
+    }
+
+    .workflow-phase__title {
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 1.1vw + 0.3rem, 1.05rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--chalk-white);
+      overflow-wrap: break-word;
+    }
+
+    .workflow-phase__desc {
+      font-size: clamp(0.82rem, 0.7vw + 0.35rem, 0.92rem);
+      color: rgba(255, 253, 249, 0.58);
+      line-height: 1.75;
+      overflow-wrap: break-word;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .workflow-phases { grid-template-columns: repeat(2, 1fr); }
+      .workflow-phase { border-right: 1px solid var(--border-mute); }
+      .workflow-phase:nth-child(even) { border-right: none; }
+      .workflow-phase:nth-child(1),
+      .workflow-phase:nth-child(2) { border-bottom: 1px solid var(--border-mute); }
+    }
+
+    @media (max-width: 540px) {
+      .workflow-phases { grid-template-columns: 1fr; }
+      .workflow-phase { border-right: none; border-bottom: 1px solid var(--border-mute); }
+      .workflow-phase:last-child { border-bottom: none; }
+    }
+
+    /* ============================================================
+       COMPARISON TABLE
+    ============================================================ */
+    .spec-comparison {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--blueprint-blue);
+    }
+
+    .spec-comparison__header {
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .comparison-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-mute);
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-family: var(--font-display);
+    }
+
+    .comparison-table thead tr {
+      border-bottom: 2px solid var(--border-mute);
+    }
+
+    .comparison-table thead th {
+      padding: clamp(0.85rem, 1.5vw, 1.2rem) clamp(1rem, 2vw, 1.75rem);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .comparison-table thead th:first-child {
+      color: rgba(255, 253, 249, 0.38);
+      width: 22%;
+    }
+
+    .comparison-table thead th:nth-child(2) {
+      color: var(--laser-cyan);
+      background: rgba(0, 229, 255, 0.04);
+      width: 39%;
+      border-left: 1px solid var(--border-mute);
+      border-right: 1px solid var(--border-mute);
+    }
+
+    .comparison-table thead th:nth-child(3) {
+      color: rgba(255, 253, 249, 0.38);
+      width: 39%;
+    }
+
+    .comparison-table tbody tr {
+      border-bottom: 1px solid var(--border-mute);
+    }
+
+    .comparison-table tbody tr:last-child { border-bottom: none; }
+
+    .comparison-table tbody tr:nth-child(even) {
+      background: rgba(255, 253, 249, 0.02);
+    }
+
+    .comparison-table td {
+      padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.75rem);
+      vertical-align: top;
+      font-size: clamp(0.78rem, 0.8vw + 0.3rem, 0.9rem);
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+
+    .comparison-table td:first-child {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 249, 0.42);
+    }
+
+    .comparison-table td:nth-child(2) {
+      color: var(--chalk-white);
+      font-weight: 500;
+      background: rgba(0, 229, 255, 0.03);
+      border-left: 1px solid var(--border-mute);
+      border-right: 1px solid var(--border-mute);
+    }
+
+    .comparison-table td:nth-child(3) {
+      color: rgba(255, 253, 249, 0.42);
+      font-style: italic;
+    }
+
+    .comparison-cell {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .comparison-cell__icon {
+      flex-shrink: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .comparison-cell__icon--yes { color: var(--laser-cyan); }
+    .comparison-cell__icon--no  { color: rgba(255, 80, 80, 0.65); }
+
+    /* ============================================================
+       FAQ ACCORDION
+    ============================================================ */
+    .faq-section {
+      padding-block: var(--pad-y);
+      padding-inline: var(--pad-x);
+      background: var(--graphite);
+    }
+
+    .faq-section__header {
+      margin-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .faq-list {
+      max-width: min(900px, 100%);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-mute);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-mute);
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+
+    .faq-trigger:hover { background: rgba(0, 229, 255, 0.03); }
+    .faq-trigger[aria-expanded="true"] { background: rgba(0, 229, 255, 0.05); }
+
+    .faq-trigger__q {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.1vw + 0.3rem, 1.08rem);
+      font-weight: 600;
+      color: var(--chalk-white);
+      line-height: 1.4;
+      overflow-wrap: break-word;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .faq-trigger__icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-mute);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--laser-cyan);
+      transition: transform 0.3s ease, background 0.2s ease, color 0.2s ease;
+      pointer-events: none;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-trigger__icon {
+      transform: rotate(45deg);
+      background: var(--laser-cyan);
+      color: var(--blueprint-blue);
+    }
+
+    .faq-panel {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .faq-panel.is-open { max-height: 480px; }
+
+    .faq-panel__body {
+      padding: 0 clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.75rem);
+      font-size: var(--fs-body);
+      color: rgba(255, 253, 249, 0.65);
+      line-height: 1.82;
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav class="nav" id="top" aria-label="Primary navigation">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo" aria-label="A&amp;A Builders — home">
+      A&amp;A <em>//</em> BUILDERS
+    </a>
+    <a
+      href="https://wa.me/447940042845?text=Hello%20A%26A%20Builders%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20an%20architectural%20consultation%20for%20my%20property."
+      class="nav__cta"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open WhatsApp consultation with A&amp;A Builders"
+    >
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+      </svg>
+      Project Consultation
+    </a>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap hero__grid">
+
+    <div class="hero__text">
+      <p class="eyebrow">Architectural Engineering Specialists — United Kingdom</p>
+      <h1 class="hero__headline" id="hero-heading">
+        CRAFTING THE
+        <span class="line-accent">BLUEPRINT</span>
+        EDGE
+      </h1>
+      <p class="hero__body">
+        A&amp;A Builders delivers precision-engineered architectural solutions — from ground-up structural builds and bespoke spatial design integration to advanced technical remedial modifications. Every project is executed to exacting local structural guidelines, documented to spec, and engineered to outlast.
+      </p>
+      <div class="hero__actions">
+        <a href="tel:+447940042845" class="btn-primary" aria-label="Call A&amp;A Builders on 07940 042845">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+          07940 042845
+        </a>
+        <a
+          href="https://wa.me/447940042845?text=Hello%20A%26A%20Builders%2C%20I%20am%20viewing%20your%20digital%20portfolio%20and%20would%20like%20to%20arrange%20an%20architectural%20consultation%20for%20my%20property."
+          class="btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Transmit project brief via WhatsApp"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+          </svg>
+          Transmit Project Brief
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <figure class="hero__frame" aria-label="Premium luxury architectural exterior — A&amp;A Builders signature build">
+        <span class="hero__bracket hero__bracket--tl" aria-hidden="true">[</span>
+        <span class="hero__bracket hero__bracket--br" aria-hidden="true">]</span>
+        <div class="hero__img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1920"
+            alt="Premium minimalist luxury exterior architecture — A&amp;A Builders signature residential project"
+            fetchpriority="high"
+          >
+        </div>
+        <p class="hero__coords" aria-hidden="true">51.5074° N, 0.1278° W — UNITED KINGDOM</p>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     THREE DESIGN PILLARS
+============================================================ -->
+<section class="pillars" id="services" aria-labelledby="pillars-heading">
+  <div class="wrap">
+    <div class="pillars__header">
+      <p class="eyebrow">Design Pillars</p>
+      <h2 class="section-title" id="pillars-heading">Structural Disciplines</h2>
+    </div>
+    <div class="pillars__grid">
+
+      <!-- Card A -->
+      <article class="pillar-card reveal" tabindex="0" role="button" aria-label="Open technical specification for Bespoke Building service" data-service-index="1">
+        <div class="pillar-card__img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=1200"
+            alt="Advanced architectural framing and structural geometry build — A&amp;A Builders"
+            loading="lazy"
+          >
+        </div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__index">01 / PILLAR A</span>
+          <h3 class="pillar-card__title">Architectural Building &amp; Structural Engineering</h3>
+          <p class="pillar-card__desc">
+            Ground-up residential and commercial builds executed with precision brickwork, advanced framing methodologies, and structural geometry that exceeds UK building regulation standards. From load-bearing wall systems to modern two-storey extension mechanics — engineered to outlast the generation.
+          </p>
+          <div class="pillar-card__tags">
+            <span class="tag">New Builds</span>
+            <span class="tag">Extensions</span>
+            <span class="tag">Structural Framing</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card B -->
+      <article class="pillar-card reveal d1" tabindex="0" role="button" aria-label="Open technical specification for Structural Design service" data-service-index="2">
+        <div class="pillar-card__img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200"
+            alt="Bespoke high-end spatial planning and interior design integration — A&amp;A Builders"
+            loading="lazy"
+          >
+        </div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__index">02 / PILLAR B</span>
+          <h3 class="pillar-card__title">Bespoke Design Integration &amp; Spatial Planning</h3>
+          <p class="pillar-card__desc">
+            Customised high-end architectural component structures and spatial plan layouts tailored precisely to your brief. We synthesise aesthetic vision with structural discipline — delivering interiors and floor-plan configurations that maximise luxury and long-term property value in equal measure.
+          </p>
+          <div class="pillar-card__tags">
+            <span class="tag">Interior Layout</span>
+            <span class="tag">Custom Design</span>
+            <span class="tag">Spatial Optimisation</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card C -->
+      <article class="pillar-card reveal d2" tabindex="0" role="button" aria-label="Open technical specification for Property Remodeling service" data-service-index="3">
+        <div class="pillar-card__img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=1200"
+            alt="Remedial fixing, concrete core adjustments and technical structural stabilisation — A&amp;A Builders"
+            loading="lazy"
+          >
+        </div>
+        <div class="pillar-card__body">
+          <span class="pillar-card__index">03 / PILLAR C</span>
+          <h3 class="pillar-card__title">Remedial Fixing &amp; Technical Stabilisation</h3>
+          <p class="pillar-card__desc">
+            Precision structural rectifications, fault-diagnosis management, foundation stabilisation programmes, and architectural modernisation upgrades. We identify root-cause structural defects and deploy concrete core adjustments that restore full integrity and future-proof your property asset.
+          </p>
+          <div class="pillar-card__tags">
+            <span class="tag">Foundation Repair</span>
+            <span class="tag">Structural Faults</span>
+            <span class="tag">Modernisation</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     OUR WORKS & EXPERIENCE (Performance Ledger Grid)
+============================================================ -->
+<section class="works-ledger" id="works-ledger" aria-labelledby="works-heading">
+  <div class="wrap">
+    <div class="works-ledger__header">
+      <p class="eyebrow">// PERFORMANCE LEDGER // STRUCTURAL EXECUTION DATA</p>
+      <h2 class="section-title" id="works-heading">Our Works &amp; Experience</h2>
+      <p class="works-ledger__sub">Select an index log to cross-examine structural configurations, material specs, and layout execution criteria.</p>
+    </div>
+    <div class="works-grid">
+
+      <!-- LOG 01 -->
+      <article
+        class="works-card reveal"
+        tabindex="0"
+        role="button"
+        aria-label="Open specification log for The Kensington Structural Overhaul"
+        data-log-index="0"
+      >
+        <div class="works-card__thumb">
+          <span class="works-card__log-num" aria-hidden="true">[LOG 01]</span>
+          <img
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=600"
+            alt="The Kensington Structural Overhaul — A&amp;A Builders premium structural project"
+            loading="lazy"
+          >
+          <div class="works-card__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="works-card__body">
+          <p class="works-card__type">Structural Overhaul &amp; Remedial Engineering</p>
+          <h3 class="works-card__name">The Kensington Structural Overhaul</h3>
+          <p class="works-card__cta" aria-hidden="true">
+            EXAMINE INDEX LOG
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </p>
+        </div>
+      </article>
+
+      <!-- LOG 02 -->
+      <article
+        class="works-card reveal d1"
+        tabindex="0"
+        role="button"
+        aria-label="Open specification log for The Westminster High-End Remodel"
+        data-log-index="1"
+      >
+        <div class="works-card__thumb">
+          <span class="works-card__log-num" aria-hidden="true">[LOG 02]</span>
+          <img
+            src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=600"
+            alt="The Westminster High-End Remodel — A&amp;A Builders premium property transformation"
+            loading="lazy"
+          >
+          <div class="works-card__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="works-card__body">
+          <p class="works-card__type">Premium Residential Remodeling &amp; Open-Plan Conversion</p>
+          <h3 class="works-card__name">The Westminster High-End Remodel</h3>
+          <p class="works-card__cta" aria-hidden="true">
+            EXAMINE INDEX LOG
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STRUCTURAL EXECUTION BLUEPRINT (4-Phase Workflow Matrix)
+============================================================ -->
+<section class="workflow-matrix" id="workflow" aria-labelledby="workflow-heading">
+  <div class="wrap">
+    <div class="workflow-matrix__header">
+      <p class="eyebrow">System Execution</p>
+      <h2 class="section-title" id="workflow-heading">// SYSTEM EXECUTION // CORE FIELD WORKFLOW</h2>
+    </div>
+    <div class="workflow-phases" role="list">
+
+      <div class="workflow-phase reveal" role="listitem">
+        <p class="workflow-phase__num">01 / PHASE</p>
+        <h3 class="workflow-phase__title">Site Architecture &amp; Diagnostics</h3>
+        <p class="workflow-phase__desc">Laser topology tracking, foundation depth diagnostics, structural load calculation modeling, and party wall review.</p>
+      </div>
+
+      <div class="workflow-phase reveal d1" role="listitem">
+        <p class="workflow-phase__num">02 / PHASE</p>
+        <h3 class="workflow-phase__title">Demolition &amp; Reinforcement Setup</h3>
+        <p class="workflow-phase__desc">Safe removal of redundant internal partitions and laying heavy geo-textile structural stabilization fabrics.</p>
+      </div>
+
+      <div class="workflow-phase reveal d2" role="listitem">
+        <p class="workflow-phase__num">03 / PHASE</p>
+        <h3 class="workflow-phase__title">Steelwork Integration &amp; Assembly</h3>
+        <p class="workflow-phase__desc">Precision hoisting and calibration of load-bearing structural steel RSJ components to stabilize upper floor levels.</p>
+      </div>
+
+      <div class="workflow-phase reveal d3" role="listitem">
+        <p class="workflow-phase__num">04 / PHASE</p>
+        <h3 class="workflow-phase__title">Final Milling &amp; Building Standards Sign-Off</h3>
+        <p class="workflow-phase__desc">Applying high-performance moisture insulation barriers and securing ultimate certification clearance via UK Building Regulations.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TECHNICAL SPECIFICATION MATRIX (Comparison Table)
+============================================================ -->
+<section class="spec-comparison" id="spec-comparison" aria-labelledby="comparison-heading">
+  <div class="wrap">
+    <div class="spec-comparison__header">
+      <p class="eyebrow">Comparison Data</p>
+      <h2 class="section-title" id="comparison-heading">// COMPARISON DATA // STRUCTURAL SPECIFICATIONS</h2>
+    </div>
+    <div class="comparison-table-wrap" role="region" aria-label="Structural specifications comparison table" tabindex="0">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Specification</th>
+            <th scope="col">A &amp; A Builders</th>
+            <th scope="col">Standard Industry Practice</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Load-Bearing Framework</td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--yes" aria-label="Yes">✓</span>
+                Custom-Engineered Heavy Duty RSJ Structural Steel
+              </span>
+            </td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--no" aria-label="No">✗</span>
+                Standard uncalculated timber beams (High risk of structural sagging)
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td>Material Level Calibrations</td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--yes" aria-label="Yes">✓</span>
+                Laser-Guided Digital Site Grading and Surface Mapping
+              </span>
+            </td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--no" aria-label="No">✗</span>
+                Manual spirit level checks (Prone to human error lines)
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td>Code Verification Metrics</td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--yes" aria-label="Yes">✓</span>
+                100% Comprehensive Local Authority Inspections &amp; Sign-Offs
+              </span>
+            </td>
+            <td>
+              <span class="comparison-cell">
+                <span class="comparison-cell__icon comparison-cell__icon--no" aria-label="No">✗</span>
+                Self-certified uninspected execution setups
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FREQUENTLY ANSWERED OPERATIONAL LOG (FAQ Accordion)
+============================================================ -->
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="faq-section__header">
+      <p class="eyebrow">Knowledge Base</p>
+      <h2 class="section-title" id="faq-heading">// KNOWLEDGE BASE // FREQUENTLY ANSWERED OPERATIONAL LOG</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button
+          class="faq-trigger"
+          aria-expanded="false"
+          aria-controls="faq-panel-1"
+          id="faq-trigger-1"
+        >
+          <span class="faq-trigger__q">How do A &amp; A Builders ensure strict UK Building Regulations compliance?</span>
+          <span class="faq-trigger__icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div
+          class="faq-panel"
+          id="faq-panel-1"
+          role="region"
+          aria-labelledby="faq-trigger-1"
+        >
+          <p class="faq-panel__body">We coordinate directly with accredited structural engineering partners. Every calculation is logged and submitted to Local Authority Building Control prior to physical construction, backed by mandatory onsite validation sign-offs at key milestone phases.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button
+          class="faq-trigger"
+          aria-expanded="false"
+          aria-controls="faq-panel-2"
+          id="faq-trigger-2"
+        >
+          <span class="faq-trigger__q">What structural warranties are provided on major remodeling works?</span>
+          <span class="faq-trigger__icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div
+          class="faq-panel"
+          id="faq-panel-2"
+          role="region"
+          aria-labelledby="faq-trigger-2"
+        >
+          <p class="faq-panel__body">All our structural alterations and bespoke building executions carry full independent structural guarantees, fully covered under our standard commercial insurance structures and corporate credentials.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     EXPERIENCE LEDGER
+============================================================ -->
+<section class="experience" id="experience-ledger" aria-labelledby="exp-heading">
+  <div class="wrap">
+    <div class="experience__header">
+      <div class="experience__title-block">
+        <p class="eyebrow">Portfolio Registrations</p>
+        <h2 class="section-title" id="exp-heading">// EXPERIENCE LEDGER //<br>REGISTERED PROJECTS</h2>
+      </div>
+      <span class="experience__count" aria-hidden="true">03 CASE STUDIES ON FILE</span>
+    </div>
+
+    <div class="ledger-grid">
+
+      <!-- Widget 01 -->
+      <article
+        class="project-widget reveal"
+        tabindex="0"
+        role="button"
+        aria-label="Open specification for The Highgate Glass Pavilion"
+        data-project="0"
+      >
+        <div class="project-widget__thumb">
+          <span class="project-widget__num" aria-hidden="true">[01]</span>
+          <img
+            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600"
+            alt="The Highgate Glass Pavilion — modern rear extension with structural steel and glass — A&amp;A Builders"
+            loading="lazy"
+          >
+          <div class="project-widget__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="project-widget__body">
+          <p class="project-widget__type">Modern Rear Extension</p>
+          <h3 class="project-widget__name">The Highgate Glass Pavilion</h3>
+          <div class="project-widget__meta">
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Highgate, London
+            </span>
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Completed Q3 2025
+            </span>
+          </div>
+          <p class="project-widget__cta" aria-hidden="true">
+            VIEW SPECIFICATION
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </p>
+        </div>
+      </article>
+
+      <!-- Widget 02 -->
+      <article
+        class="project-widget reveal d1"
+        tabindex="0"
+        role="button"
+        aria-label="Open specification for The Greenwich Loft Atelier"
+        data-project="1"
+      >
+        <div class="project-widget__thumb">
+          <span class="project-widget__num" aria-hidden="true">[02]</span>
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=600"
+            alt="The Greenwich Loft Atelier — structural roof conversion into premium double-room workspace — A&amp;A Builders"
+            loading="lazy"
+          >
+          <div class="project-widget__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="project-widget__body">
+          <p class="project-widget__type">Structural Roof Conversion</p>
+          <h3 class="project-widget__name">The Greenwich Loft Atelier</h3>
+          <div class="project-widget__meta">
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Greenwich, London
+            </span>
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Completed Q1 2025
+            </span>
+          </div>
+          <p class="project-widget__cta" aria-hidden="true">
+            VIEW SPECIFICATION
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </p>
+        </div>
+      </article>
+
+      <!-- Widget 03 -->
+      <article
+        class="project-widget reveal d2"
+        tabindex="0"
+        role="button"
+        aria-label="Open specification for The Mayfair Substructure"
+        data-project="2"
+      >
+        <div class="project-widget__thumb">
+          <span class="project-widget__num" aria-hidden="true">[03]</span>
+          <img
+            src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=600"
+            alt="The Mayfair Substructure — remedial engineering and core structural repair — A&amp;A Builders"
+            loading="lazy"
+          >
+          <div class="project-widget__thumb-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="project-widget__body">
+          <p class="project-widget__type">Remedial Engineering &amp; Core Repair</p>
+          <h3 class="project-widget__name">The Mayfair Substructure</h3>
+          <div class="project-widget__meta">
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Mayfair, London
+            </span>
+            <span class="project-widget__meta-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Completed Q4 2024
+            </span>
+          </div>
+          <p class="project-widget__cta" aria-hidden="true">
+            VIEW SPECIFICATION
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SPEC MODAL
+============================================================ -->
+<div
+  class="spec-modal"
+  id="specModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalProjName"
+  aria-hidden="true"
+>
+  <div class="spec-modal__inner">
+
+    <div class="spec-modal__close-bar">
+      <button class="spec-modal__close" id="specModalClose" aria-label="Close project specification">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        CLOSE SPECIFICATION ×
+      </button>
+    </div>
+
+    <div class="spec-modal__grid">
+
+      <!-- Info / left -->
+      <div class="spec-modal__info">
+        <p class="spec-modal__proj-num" id="modalProjNum" aria-hidden="true"></p>
+        <h2 class="spec-modal__proj-name" id="modalProjName"></h2>
+        <div class="spec-modal__params" id="modalParams" aria-label="Project technical parameters">
+          <div class="spec-param">
+            <span class="spec-param__key">Location</span>
+            <span class="spec-param__val" id="modalLocation"></span>
+          </div>
+          <div class="spec-param">
+            <span class="spec-param__key">Discipline</span>
+            <span class="spec-param__val" id="modalDiscipline"></span>
+          </div>
+          <div class="spec-param">
+            <span class="spec-param__key">Completion</span>
+            <span class="spec-param__val" id="modalCompletion"></span>
+          </div>
+          <div class="spec-param">
+            <span class="spec-param__key">Standard</span>
+            <span class="spec-param__val">UK Building Regulations 2024 — NHBC Compliant</span>
+          </div>
+        </div>
+        <p class="spec-modal__desc-label">Technical Brief</p>
+        <p class="spec-modal__desc" id="modalDesc"></p>
+      </div>
+
+      <!-- Gallery / right -->
+      <div class="spec-modal__gallery" aria-label="Project gallery images">
+        <div class="spec-modal__frame-wrap">
+          <div class="spec-modal__frame">
+            <img id="modalImgA" src="" alt="" loading="lazy">
+          </div>
+          <p class="spec-modal__caption" id="modalCaptionA" aria-hidden="true"></p>
+        </div>
+        <div class="spec-modal__frame-wrap">
+          <div class="spec-modal__frame">
+            <img id="modalImgB" src="" alt="" loading="lazy">
+          </div>
+          <p class="spec-modal__caption" id="modalCaptionB" aria-hidden="true"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     SPEC MODAL OVERLAY (Services & New Portfolio Logs)
+============================================================ -->
+<div
+  class="spec-modal-overlay"
+  id="specServiceModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="svcModalTitle"
+  aria-hidden="true"
+>
+  <div class="smo__inner">
+
+    <div class="smo__close-bar">
+      <button class="smo__close" id="svcModalClose" aria-label="Close index specification">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        [ CLOSE INDEX × ]
+      </button>
+    </div>
+
+    <div class="smo__grid">
+
+      <!-- Spec Sheet Canvas (Left) -->
+      <div class="smo__spec">
+        <p class="smo__num" id="svcModalNum" aria-hidden="true"></p>
+        <h2 class="smo__title" id="svcModalTitle"></h2>
+        <p class="smo__type" id="svcModalType"></p>
+        <div class="smo__params-block" id="svcModalParams" aria-label="Technical parameters"></div>
+        <p class="smo__desc-label">Technical Specifications</p>
+        <p class="smo__desc" id="svcModalDesc"></p>
+      </div>
+
+      <!-- Media Module (Right) -->
+      <div class="smo__media" id="svcModalMedia" aria-label="Project gallery images">
+        <div class="smo__img-frame">
+          <div class="smo__img-frame-inner">
+            <img id="svcImgA" src="" alt="" loading="lazy">
+          </div>
+          <p class="smo__img-label" id="svcCapA" aria-hidden="true"></p>
+        </div>
+        <div class="smo__img-frame">
+          <div class="smo__img-frame-inner">
+            <img id="svcImgB" src="" alt="" loading="lazy">
+          </div>
+          <p class="smo__img-label" id="svcCapB" aria-hidden="true"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     BLUEPRINT SLIDER
+============================================================ -->
+<section class="blueprint-section" id="process" aria-labelledby="bp-heading">
+  <div class="wrap">
+    <div class="blueprint-section__header">
+      <p class="eyebrow">Signature Methodology</p>
+      <h2 class="section-title" id="bp-heading">From Blueprint to Built Reality</h2>
+      <p class="blueprint-section__sub">
+        Drag the precision divider to reveal the journey from technical architectural drawing to completed premium execution — the A&amp;A Builders process made visible.
+      </p>
+    </div>
+
+    <div
+      class="slider-wrap"
+      id="sliderWrap"
+      role="img"
+      aria-label="Interactive slider: left shows architectural blueprint floor plan, right shows finished premium interior"
+    >
+      <div class="slider-wrap__aspect">
+
+        <!-- Blueprint Layer (left) -->
+        <div class="sl-blueprint" aria-hidden="true">
+          <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="960" height="540" fill="#040E1C"/>
+
+            <!-- Fine grid -->
+            <g stroke="rgba(0,229,255,0.08)" stroke-width="0.5">
+              <line x1="0" y1="45" x2="960" y2="45"/>
+              <line x1="0" y1="90" x2="960" y2="90"/>
+              <line x1="0" y1="135" x2="960" y2="135"/>
+              <line x1="0" y1="180" x2="960" y2="180"/>
+              <line x1="0" y1="225" x2="960" y2="225"/>
+              <line x1="0" y1="270" x2="960" y2="270"/>
+              <line x1="0" y1="315" x2="960" y2="315"/>
+              <line x1="0" y1="360" x2="960" y2="360"/>
+              <line x1="0" y1="405" x2="960" y2="405"/>
+              <line x1="0" y1="450" x2="960" y2="450"/>
+              <line x1="0" y1="495" x2="960" y2="495"/>
+              <line x1="80" y1="0" x2="80" y2="540"/>
+              <line x1="160" y1="0" x2="160" y2="540"/>
+              <line x1="240" y1="0" x2="240" y2="540"/>
+              <line x1="320" y1="0" x2="320" y2="540"/>
+              <line x1="400" y1="0" x2="400" y2="540"/>
+              <line x1="480" y1="0" x2="480" y2="540"/>
+              <line x1="560" y1="0" x2="560" y2="540"/>
+              <line x1="640" y1="0" x2="640" y2="540"/>
+              <line x1="720" y1="0" x2="720" y2="540"/>
+              <line x1="800" y1="0" x2="800" y2="540"/>
+              <line x1="880" y1="0" x2="880" y2="540"/>
+            </g>
+
+            <!-- Outer walls -->
+            <rect x="80" y="60" width="800" height="420" fill="none" stroke="rgba(0,229,255,0.72)" stroke-width="1.8"/>
+
+            <!-- Internal walls -->
+            <line x1="80"  y1="220" x2="480" y2="220" stroke="rgba(0,229,255,0.58)" stroke-width="1.5"/>
+            <line x1="480" y1="60"  x2="480" y2="380" stroke="rgba(0,229,255,0.58)" stroke-width="1.5"/>
+            <line x1="480" y1="380" x2="880" y2="380" stroke="rgba(0,229,255,0.58)" stroke-width="1.5"/>
+            <line x1="280" y1="220" x2="280" y2="480" stroke="rgba(0,229,255,0.58)" stroke-width="1.5"/>
+            <line x1="660" y1="60"  x2="660" y2="380" stroke="rgba(0,229,255,0.58)" stroke-width="1.5"/>
+            <line x1="660" y1="200" x2="880" y2="200" stroke="rgba(0,229,255,0.48)" stroke-width="1.2"/>
+
+            <!-- Door arcs -->
+            <path d="M 280 220 Q 280 260 320 260" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+            <path d="M 480 220 Q 480 260 520 260" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+            <path d="M 660 220 Q 700 220 700 260" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+            <path d="M 480 380 Q 480 420 520 420" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1"/>
+
+            <!-- Windows -->
+            <rect x="80"  y="115" width="5" height="50" fill="rgba(0,229,255,0.55)"/>
+            <rect x="80"  y="295" width="5" height="50" fill="rgba(0,229,255,0.55)"/>
+            <rect x="355" y="60"  width="65" height="5"  fill="rgba(0,229,255,0.55)"/>
+            <rect x="520" y="60"  width="65" height="5"  fill="rgba(0,229,255,0.55)"/>
+            <rect x="875" y="110" width="5" height="60"  fill="rgba(0,229,255,0.55)"/>
+            <rect x="875" y="405" width="5" height="45"  fill="rgba(0,229,255,0.55)"/>
+            <rect x="200" y="475" width="60" height="5"  fill="rgba(0,229,255,0.55)"/>
+
+            <!-- Dimension lines -->
+            <g stroke="rgba(0,229,255,0.35)" stroke-width="0.7" fill="none">
+              <line x1="80"  y1="32"  x2="880" y2="32"/>
+              <line x1="80"  y1="27"  x2="80"  y2="37"/>
+              <line x1="880" y1="27"  x2="880" y2="37"/>
+              <line x1="28"  y1="60"  x2="28"  y2="480"/>
+              <line x1="23"  y1="60"  x2="33"  y2="60"/>
+              <line x1="23"  y1="480" x2="33"  y2="480"/>
+            </g>
+
+            <!-- Dimension text -->
+            <text x="480" y="24" text-anchor="middle" fill="rgba(0,229,255,0.62)" font-size="12" font-family="'Courier New',monospace" letter-spacing="1">14,200 mm</text>
+            <text x="20" y="270" text-anchor="middle" fill="rgba(0,229,255,0.62)" font-size="12" font-family="'Courier New',monospace" letter-spacing="1" transform="rotate(-90,20,270)">7,800 mm</text>
+
+            <!-- Room labels -->
+            <text x="180" y="150" text-anchor="middle" fill="rgba(0,229,255,0.58)" font-size="13" font-family="'Courier New',monospace" letter-spacing="1.5">KITCHEN</text>
+            <text x="180" y="165" text-anchor="middle" fill="rgba(0,229,255,0.38)" font-size="9"  font-family="'Courier New',monospace">4.2m × 3.6m</text>
+
+            <text x="380" y="355" text-anchor="middle" fill="rgba(0,229,255,0.58)" font-size="13" font-family="'Courier New',monospace" letter-spacing="1.5">LIVING ROOM</text>
+            <text x="380" y="370" text-anchor="middle" fill="rgba(0,229,255,0.38)" font-size="9"  font-family="'Courier New',monospace">7.8m × 5.4m</text>
+
+            <text x="660" y="240" text-anchor="middle" fill="rgba(0,229,255,0.58)" font-size="13" font-family="'Courier New',monospace" letter-spacing="1.5">MASTER BED</text>
+            <text x="660" y="255" text-anchor="middle" fill="rgba(0,229,255,0.38)" font-size="9"  font-family="'Courier New',monospace">5.6m × 4.8m</text>
+
+            <text x="770" y="440" text-anchor="middle" fill="rgba(0,229,255,0.58)" font-size="13" font-family="'Courier New',monospace" letter-spacing="1.5">BATHROOM</text>
+            <text x="770" y="455" text-anchor="middle" fill="rgba(0,229,255,0.38)" font-size="9"  font-family="'Courier New',monospace">3.4m × 2.8m</text>
+
+            <text x="180" y="360" text-anchor="middle" fill="rgba(0,229,255,0.58)" font-size="13" font-family="'Courier New',monospace" letter-spacing="1.5">BED 2</text>
+            <text x="180" y="375" text-anchor="middle" fill="rgba(0,229,255,0.38)" font-size="9"  font-family="'Courier New',monospace">4.0m × 3.4m</text>
+
+            <text x="570" y="440" text-anchor="middle" fill="rgba(0,229,255,0.55)" font-size="11" font-family="'Courier New',monospace" letter-spacing="1">UTILITY</text>
+
+            <!-- Crosshair markers -->
+            <g stroke="rgba(0,229,255,0.3)" stroke-width="0.8">
+              <line x1="85"  y1="65"  x2="95"  y2="65"/>
+              <line x1="90"  y1="60"  x2="90"  y2="70"/>
+              <line x1="875" y1="65"  x2="865" y2="65"/>
+              <line x1="870" y1="60"  x2="870" y2="70"/>
+              <line x1="85"  y1="475" x2="95"  y2="475"/>
+              <line x1="90"  y1="470" x2="90"  y2="480"/>
+              <line x1="875" y1="475" x2="865" y2="475"/>
+              <line x1="870" y1="470" x2="870" y2="480"/>
+            </g>
+
+            <!-- Title block -->
+            <rect x="680" y="494" width="260" height="36" fill="none" stroke="rgba(0,229,255,0.38)" stroke-width="0.8"/>
+            <line x1="680" y1="507" x2="940" y2="507" stroke="rgba(0,229,255,0.3)" stroke-width="0.5"/>
+            <text x="810" y="504" text-anchor="middle" fill="rgba(0,229,255,0.65)" font-size="8" font-family="'Courier New',monospace" letter-spacing="2">A&amp;A BUILDERS — GROUND FL.</text>
+            <text x="810" y="519" text-anchor="middle" fill="rgba(0,229,255,0.42)" font-size="7" font-family="'Courier New',monospace">SCALE 1:50 · REV A · DRG 001</text>
+            <text x="810" y="527" text-anchor="middle" fill="rgba(0,229,255,0.42)" font-size="7" font-family="'Courier New',monospace">DATE: 2026 · STATUS: ISSUED</text>
+          </svg>
+        </div>
+
+        <!-- Finished Layer (right, clipped) -->
+        <div class="sl-finished" id="slFinished">
+          <img
+            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200"
+            alt="Completed premium interior — A&amp;A Builders finished bespoke design project"
+            loading="lazy"
+          >
+        </div>
+
+        <!-- Drag Handle -->
+        <div
+          class="sl-handle"
+          id="slHandle"
+          tabindex="0"
+          role="slider"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+          aria-label="Drag to reveal finished room"
+        >
+          <div class="sl-handle__knob">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" color="#00E5FF" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+              <polyline points="9 18 3 12 9 6" opacity="0" style="display:none"/>
+            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" color="#00E5FF" aria-hidden="true" style="transform:scaleX(-1);margin-left:-2px;">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Labels -->
+        <span class="sl-label sl-label--l" aria-hidden="true">Blueprint Draft</span>
+        <span class="sl-label sl-label--r" aria-hidden="true">Finished Space</span>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SOCIAL PROOF
+============================================================ -->
+<section class="social" id="social" aria-labelledby="social-heading">
+  <div class="wrap">
+    <div class="social__head">
+      <p class="eyebrow">Verified Digital Presence</p>
+      <h2 class="section-title" id="social-heading">Portfolio Track Record</h2>
+      <a
+        class="tiktok-badge"
+        href="https://www.tiktok.com/@aa.builders"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit A&amp;A Builders on TikTok — @aa.builders (opens in new tab)"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.74a4.85 4.85 0 01-1.01-.05z"/>
+        </svg>
+        @aa.builders — TikTok Verified
+      </a>
+    </div>
+
+    <div class="metrics" role="list">
+
+      <div class="metric reveal" role="listitem">
+        <div class="metric__num">2.3<em>K+</em></div>
+        <p class="metric__label">Verified Architectural Digital Subscribers</p>
+      </div>
+
+      <div class="metric reveal d1" role="listitem">
+        <div class="metric__num">32.8<em>K+</em></div>
+        <p class="metric__label">Authentic Portfolio Portal Engagements</p>
+      </div>
+
+      <div class="metric reveal d2" role="listitem">
+        <div class="metric__num">100<em>%</em></div>
+        <p class="metric__label">Engineered According to Local Structural Guidelines</p>
+      </div>
+
+    </div>
+
+    <p class="social__footnote">
+      Metric: Spec — All Works Compliant with UK Building Regulations 2024 &nbsp;·&nbsp; NHBC Standards
+    </p>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONVERSION TERMINAL
+============================================================ -->
+<section class="conversion" id="contact" aria-labelledby="contact-heading">
+  <div class="conversion__inner">
+    <div class="conversion__head">
+      <p class="eyebrow">Project Enquiry Terminal</p>
+      <h2 class="section-title" id="contact-heading">Initiate Your Build Consultation</h2>
+      <p class="conversion__sub">
+        Transmit your project brief and an A&amp;A Builders architectural specialist will establish contact within 24 hours to progress your proposal to the next phase.
+      </p>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate aria-label="Project enquiry form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-name">Full Name</label>
+          <input class="form-input" type="text" id="f-name" name="name" placeholder="Your full name" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-phone">Contact Number</label>
+          <input class="form-input" type="tel" id="f-phone" name="phone" placeholder="+44 7700 000000" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-email">Email Address</label>
+          <input class="form-input" type="email" id="f-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-service">Service Category</label>
+          <select class="form-select" id="f-service" name="service" required>
+            <option value="" disabled selected>Select service</option>
+            <option value="Architectural Building &amp; Structural Engineering">Architectural Building &amp; Structural Engineering</option>
+            <option value="Bespoke Design Integration &amp; Spatial Planning">Bespoke Design Integration &amp; Spatial Planning</option>
+            <option value="Remedial Fixing &amp; Technical Stabilisation">Remedial Fixing &amp; Technical Stabilisation</option>
+            <option value="Initial Architectural Consultation">Initial Architectural Consultation</option>
+            <option value="Combined Services">Other / Combined Services</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-group--full">
+          <label class="form-label" for="f-message">Project Brief</label>
+          <textarea
+            class="form-textarea"
+            id="f-message"
+            name="message"
+            placeholder="Describe your project scope, location, timeline, and any specific structural or design requirements…"
+            required
+          ></textarea>
+        </div>
+      </div>
+      <div class="form__foot">
+        <p class="form__privacy">
+          Your data is handled in complete confidence and used solely to progress your architectural enquiry.
+        </p>
+        <button type="submit" class="btn-submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Transmit Project Brief
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <p class="footer__logo">A&amp;A <em>//</em> BUILDERS</p>
+    <p class="footer__copy">
+      &copy; 2026 A&amp;A BUILDERS. DESIGN INTEGRITY AND STRUCTURAL STABILIZATION. ALL RIGHTS RESERVED.
+    </p>
+    <a href="#top" class="footer__top" aria-label="Scroll back to top of page">
+      <span class="footer__top-arrow" aria-hidden="true">&#8679;</span>
+      Back to Top
+    </a>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* --------------------------------------------------
+     Scroll Reveal via IntersectionObserver
+  -------------------------------------------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* --------------------------------------------------
+     Blueprint Comparison Slider
+  -------------------------------------------------- */
+  var sliderWrap = document.getElementById('sliderWrap');
+  var slFinished = document.getElementById('slFinished');
+  var slHandle   = document.getElementById('slHandle');
+
+  if (sliderWrap && slFinished && slHandle) {
+    var isDragging = false;
+    var pos = 50;
+
+    function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+    function applyPos(pct) {
+      pos = clamp(pct, 2, 98);
+      // finished panel: reveal from left edge to pos%
+      slFinished.style.clipPath = 'inset(0 ' + (100 - pos) + '% 0 0)';
+      slHandle.style.left = pos + '%';
+      slHandle.setAttribute('aria-valuenow', Math.round(pos));
+    }
+
+    function pctFromX(clientX) {
+      var r = sliderWrap.getBoundingClientRect();
+      return ((clientX - r.left) / r.width) * 100;
+    }
+
+    /* mouse */
+    slHandle.addEventListener('mousedown', function (e) {
+      isDragging = true;
+      e.preventDefault();
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (isDragging) applyPos(pctFromX(e.clientX));
+    });
+    document.addEventListener('mouseup', function () { isDragging = false; });
+
+    /* touch */
+    slHandle.addEventListener('touchstart', function (e) {
+      isDragging = true;
+      e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchmove', function (e) {
+      if (isDragging) applyPos(pctFromX(e.touches[0].clientX));
+    }, { passive: true });
+    document.addEventListener('touchend', function () { isDragging = false; });
+
+    /* keyboard */
+    slHandle.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft')  { applyPos(pos - 5); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { applyPos(pos + 5); e.preventDefault(); }
+    });
+
+    /* also allow clicking anywhere on the slider container to jump */
+    sliderWrap.addEventListener('click', function (e) {
+      if (e.target !== slHandle && !slHandle.contains(e.target)) {
+        applyPos(pctFromX(e.clientX));
+      }
+    });
+
+    applyPos(50);
+  }
+
+  /* --------------------------------------------------
+     Contact Form → WhatsApp Deep-Link
+  -------------------------------------------------- */
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name    = (document.getElementById('f-name').value    || '').trim();
+      var phone   = (document.getElementById('f-phone').value   || '').trim();
+      var email   = (document.getElementById('f-email').value   || '').trim();
+      var service = (document.getElementById('f-service').value || '').trim();
+      var msg     = (document.getElementById('f-message').value || '').trim();
+
+      if (!name || !phone || !email || !service || !msg) {
+        var firstEmpty = form.querySelector('[required]:placeholder-shown, [required]:invalid');
+        if (firstEmpty) firstEmpty.focus();
+        return;
+      }
+
+      var body =
+        'Hello A&A Builders,\n\n' +
+        'New project enquiry via the A&A Builders digital portfolio:\n\n' +
+        'Name:     ' + name    + '\n' +
+        'Phone:    ' + phone   + '\n' +
+        'Email:    ' + email   + '\n' +
+        'Service:  ' + service + '\n\n' +
+        'Project Brief:\n' + msg + '\n\n' +
+        '— Sent from the A&A Builders digital portfolio.';
+
+      window.open(
+        'https://wa.me/447940042845?text=' + encodeURIComponent(body),
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+
+  /* --------------------------------------------------
+     Experience Ledger — Spec Modal Engine
+  -------------------------------------------------- */
+  var PROJECTS = [
+    {
+      num:        'CASE STUDY 01 / PILLAR A',
+      name:       'The Highgate Glass Pavilion',
+      type:       'Modern Rear Extension',
+      location:   'Highgate, London N6',
+      completion: 'Q3 2025 — Phase Delivered On Schedule',
+      desc:       'Faced a complex load-bearing rear profile requiring a seamless transition to an outdoor terrace. A&A Builders successfully engineered a structural steel frame framework supporting three tons of structural glass panels, providing maximum natural illumination without compromising structural load metrics.',
+      imgA:       'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&q=80&w=1200',
+      imgB:       'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+      capA:       'Interior view — structural steel & glass integration',
+      capB:       'Terrace transition — load profile resolved'
+    },
+    {
+      num:        'CASE STUDY 02 / PILLAR A+B',
+      name:       'The Greenwich Loft Atelier',
+      type:       'Structural Roof Conversion',
+      location:   'Greenwich, London SE10',
+      completion: 'Q1 2025 — Full Planning Approval Secured',
+      desc:       'Transformed an underutilized, low-pitch residential attic into a premium double-room living workspace. The project demanded comprehensive timber truss reinforcement, hip-to-gable masonry expansions, and an integrated multi-angle Velux rooflight array engineered to local planning codes.',
+      imgA:       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1200',
+      imgB:       'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1200',
+      capA:       'Premium loft workspace — post-conversion',
+      capB:       'Rooflight array & truss reinforcement detail'
+    },
+    {
+      num:        'CASE STUDY 03 / PILLAR C',
+      name:       'The Mayfair Substructure',
+      type:       'Remedial Engineering & Core Repair',
+      location:   'Mayfair, London W1',
+      completion: 'Q4 2024 — Emergency Stabilisation Complete',
+      desc:       'Executed urgent subterranean structural intervention on a compromised foundation. Utilizing core mechanical stabilization techniques and precision underpinning, our engineers injected specialized structural supports, completely fixing the multi-point layout variance.',
+      imgA:       'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200',
+      imgB:       'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=1200',
+      capA:       'Core repair works — underpinning installation',
+      capB:       'Foundation stabilisation — post-intervention'
+    }
+  ];
+
+  var modal         = document.getElementById('specModal');
+  var modalClose    = document.getElementById('specModalClose');
+  var modalProjNum  = document.getElementById('modalProjNum');
+  var modalProjName = document.getElementById('modalProjName');
+  var modalLocation = document.getElementById('modalLocation');
+  var modalDiscp    = document.getElementById('modalDiscipline');
+  var modalComp     = document.getElementById('modalCompletion');
+  var modalDesc     = document.getElementById('modalDesc');
+  var modalImgA     = document.getElementById('modalImgA');
+  var modalImgB     = document.getElementById('modalImgB');
+  var modalCapA     = document.getElementById('modalCaptionA');
+  var modalCapB     = document.getElementById('modalCaptionB');
+
+  function openModal(idx) {
+    var p = PROJECTS[idx];
+    if (!p || !modal) return;
+
+    modalProjNum.textContent  = p.num;
+    modalProjName.textContent = p.name;
+    modalLocation.textContent = p.location;
+    modalDiscp.textContent    = p.type;
+    modalComp.textContent     = p.completion;
+    modalDesc.textContent     = p.desc;
+
+    modalImgA.src = p.imgA;
+    modalImgA.alt = p.name + ' — gallery image 1 — A&A Builders';
+    modalImgB.src = p.imgB;
+    modalImgB.alt = p.name + ' — gallery image 2 — A&A Builders';
+    modalCapA.textContent = p.capA;
+    modalCapB.textContent = p.capB;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        modal.classList.add('is-visible');
+      });
+    });
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('is-visible');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      modal.classList.remove('is-open');
+    }, 310);
+  }
+
+  /* Event delegation on the ledger grid (handles clicks + Enter/Space) */
+  document.addEventListener('click', function (e) {
+    var widget = e.target.closest('[data-project]');
+    if (widget) {
+      openModal(parseInt(widget.getAttribute('data-project'), 10));
+      return;
+    }
+    if (e.target === modal) { closeModal(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeModal(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute('data-project')) {
+      e.preventDefault();
+      openModal(parseInt(e.target.getAttribute('data-project'), 10));
+    }
+  });
+
+  if (modalClose) { modalClose.addEventListener('click', closeModal); }
+
+  /* --------------------------------------------------
+     Service & Works Log Data
+  -------------------------------------------------- */
+  var SERVICES = [
+    {
+      num:    'SERVICE INDEX 01',
+      name:   'Bespoke Building',
+      type:   'High-End Structural Execution',
+      params: [
+        { key: 'Category',  val: 'Structural Build' },
+        { key: 'Location',  val: 'Premium Residential Zones — United Kingdom' },
+        { key: 'Standard',  val: 'UK Building Regulations 2024 — Full Compliance' }
+      ],
+      desc:   'High-end structural execution across premium residential zones. Involves deep-ground grading, laser-levelled foundational concrete distribution, load-bearing framework configurations, and absolute compliance tracks with UK structural build mandates.',
+      imgA:   null,
+      imgB:   null
+    },
+    {
+      num:    'SERVICE INDEX 02',
+      name:   'Structural Design',
+      type:   'Precision Blueprinting & Spatial Mapping',
+      params: [
+        { key: 'Category',    val: 'Architectural Design' },
+        { key: 'Deliverable', val: 'Structural Schematics & Load Calculations' },
+        { key: 'Standard',    val: 'UK Building Regulations 2024 — Fully Documented' }
+      ],
+      desc:   'Precision blueprinting and spatial mapping. Translating client conceptual goals into structurally sound architectural schematics, managing internal load vectors, and mapping out optimized material clearances before field execution.',
+      imgA:   null,
+      imgB:   null
+    },
+    {
+      num:    'SERVICE INDEX 03',
+      name:   'Property Remodeling',
+      type:   'High-Ticket Total Structural Transformations',
+      params: [
+        { key: 'Category', val: 'Structural Remodeling' },
+        { key: 'Scope',    val: 'Open-Plan Conversion, RSJ Steel Integration' },
+        { key: 'Standard', val: 'UK Building Regulations 2024 — Fully Signed Off' }
+      ],
+      desc:   'High-ticket total structural transformations. Comprehensive open-plan floorplan adjustments, structural steel RSJ installations to eliminate low-performing partition barriers, and premium masonry overhaul finishes.',
+      imgA:   null,
+      imgB:   null
+    }
+  ];
+
+  var WORK_LOGS = [
+    {
+      num:    'LOG 01 / PERFORMANCE LEDGER',
+      name:   'The Kensington Structural Overhaul',
+      type:   'Structural Overhaul & Remedial Engineering',
+      params: [
+        { key: 'Location',   val: 'Kensington, London W8' },
+        { key: 'Discipline', val: 'Structural Overhaul' },
+        { key: 'Completion', val: 'Q2 2025 — Phase Delivered On Schedule' },
+        { key: 'Standard',   val: 'UK Building Regulations 2024 — NHBC Compliant' }
+      ],
+      desc:   'Precision structural overhaul across a premium Kensington residential property. Involved comprehensive load-bearing framework diagnostics, laser-guided foundation remediation, and full compliance verification against UK structural build mandates throughout every phase of execution.',
+      imgA:   'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&q=80&w=1200',
+      imgB:   'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200',
+      capA:   'Structural framework — load diagnostics phase',
+      capB:   'Foundation remediation — post-overhaul configuration'
+    },
+    {
+      num:    'LOG 02 / PERFORMANCE LEDGER',
+      name:   'The Westminster High-End Remodel',
+      type:   'Premium Residential Remodeling & Open-Plan Conversion',
+      params: [
+        { key: 'Location',   val: 'Westminster, London SW1' },
+        { key: 'Discipline', val: 'Property Remodeling' },
+        { key: 'Completion', val: 'Q1 2026 — Full Planning Clearance Secured' },
+        { key: 'Standard',   val: 'UK Building Regulations 2024 — NHBC Compliant' }
+      ],
+      desc:   'High-ticket residential remodeling execution across a central Westminster property. RSJ structural steel installations for full open-plan conversion, advanced masonry overhaul to premium finish standards, and comprehensive local authority building control sign-offs at every milestone phase.',
+      imgA:   'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1200',
+      imgB:   'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=1200',
+      capA:   'Interior remodel — open-plan RSJ steel integration',
+      capB:   'Premium finish — post-remodel completion state'
+    }
+  ];
+
+  /* --------------------------------------------------
+     Spec Modal Overlay Engine (Services & Logs)
+  -------------------------------------------------- */
+  var svcModal       = document.getElementById('specServiceModal');
+  var svcModalClose  = document.getElementById('svcModalClose');
+  var svcModalNum    = document.getElementById('svcModalNum');
+  var svcModalTitle  = document.getElementById('svcModalTitle');
+  var svcModalType   = document.getElementById('svcModalType');
+  var svcModalParams = document.getElementById('svcModalParams');
+  var svcModalDesc   = document.getElementById('svcModalDesc');
+  var svcModalMedia  = document.getElementById('svcModalMedia');
+  var svcImgA        = document.getElementById('svcImgA');
+  var svcImgB        = document.getElementById('svcImgB');
+  var svcCapA        = document.getElementById('svcCapA');
+  var svcCapB        = document.getElementById('svcCapB');
+
+  function openSvcModal(data) {
+    if (!svcModal || !data) return;
+    svcModalNum.textContent   = data.num;
+    svcModalTitle.textContent = data.name;
+    svcModalType.textContent  = data.type;
+    svcModalParams.innerHTML  = '';
+    (data.params || []).forEach(function (p) {
+      var row = document.createElement('div');
+      row.className = 'smo__param';
+      var k = document.createElement('span');
+      k.className   = 'smo__param-key';
+      k.textContent = p.key;
+      var v = document.createElement('span');
+      v.className   = 'smo__param-val';
+      v.textContent = p.val;
+      row.appendChild(k);
+      row.appendChild(v);
+      svcModalParams.appendChild(row);
+    });
+    svcModalDesc.textContent = data.desc;
+    if (data.imgA && data.imgB) {
+      svcModalMedia.classList.remove('smo__media--hidden');
+      svcImgA.src = data.imgA;
+      svcImgA.alt = data.name + ' — gallery image 1 — A&A Builders';
+      svcImgB.src = data.imgB;
+      svcImgB.alt = data.name + ' — gallery image 2 — A&A Builders';
+      svcCapA.textContent = data.capA || '';
+      svcCapB.textContent = data.capB || '';
+    } else {
+      svcModalMedia.classList.add('smo__media--hidden');
+    }
+    svcModal.classList.add('is-open');
+    svcModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    svcModal.scrollTop = 0;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        svcModal.classList.add('is-visible');
+      });
+    });
+  }
+
+  function closeSvcModal() {
+    if (!svcModal) return;
+    svcModal.classList.remove('is-visible');
+    svcModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(function () { svcModal.classList.remove('is-open'); }, 310);
+  }
+
+  /* Service card clicks */
+  document.querySelectorAll('[data-service-index]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      openSvcModal(SERVICES[parseInt(el.getAttribute('data-service-index'), 10) - 1]);
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSvcModal(SERVICES[parseInt(el.getAttribute('data-service-index'), 10) - 1]);
+      }
+    });
+  });
+
+  /* Works log card clicks — delegated */
+  document.addEventListener('click', function (e) {
+    var logCard = e.target.closest('[data-log-index]');
+    if (logCard) {
+      openSvcModal(WORK_LOGS[parseInt(logCard.getAttribute('data-log-index'), 10)]);
+      return;
+    }
+    if (e.target === svcModal) { closeSvcModal(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && svcModal && svcModal.classList.contains('is-open')) {
+      closeSvcModal();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.hasAttribute('data-log-index')) {
+      e.preventDefault();
+      openSvcModal(WORK_LOGS[parseInt(e.target.getAttribute('data-log-index'), 10)]);
+    }
+  });
+
+  if (svcModalClose) { svcModalClose.addEventListener('click', closeSvcModal); }
+
+  /* --------------------------------------------------
+     FAQ Accordion
+  -------------------------------------------------- */
+  document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      var panelId    = trigger.getAttribute('aria-controls');
+      var panel      = document.getElementById(panelId);
+      /* Close all panels first */
+      document.querySelectorAll('.faq-trigger').forEach(function (t) {
+        t.setAttribute('aria-expanded', 'false');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) { p.classList.remove('is-open'); }
+      });
+      /* Toggle the clicked one open if it was closed */
+      if (!isExpanded) {
+        trigger.setAttribute('aria-expanded', 'true');
+        if (panel) { panel.classList.add('is-open'); }
+      }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
